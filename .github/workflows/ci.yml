@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: 
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test
+
+
+#name: names the workflow
+#on: När? (triggers workflow)
+#jobs: defines the jobs to run
+#runs-on: vilket os (det är en vm) linux bäst och standard
+#steps: steps to execute the job
