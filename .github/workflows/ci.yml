@@ -15,10 +15,3 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test
-
-
-#name: names the workflow
-#on: När? (triggers workflow)
-#jobs: defines the jobs to run
-#runs-on: vilket os (det är en vm) linux bäst och standard
-#steps: steps to execute the job
