@@ -19,10 +19,17 @@ export function deleteTodo(todos: Todo[], id: number): Todo[] {
     return todos.filter((todo) => todo.id !== id);
 }
 
-// export function getTodos() {
-    
-// }
+const STORAGE_KEY = "todos";
 
-// export function saveTodos() {
-    
-// }
+export function getTodos(): Todo[] {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === null) {
+        return [];
+    }
+
+    return JSON.parse(saved);
+}
+
+export function saveTodos(todos: Todo[]): void {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+}

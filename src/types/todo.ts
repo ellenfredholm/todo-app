@@ -1,1 +1,5 @@
-// the todo interface id, title, done
+export interface Todo {
+    id: number;
+    title: string;
+    done: boolean;
+}

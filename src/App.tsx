@@ -1,12 +1,16 @@
 import type { Todo } from './types/todo'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
-import { addTodo, toggleTodo, deleteTodo } from "./utils/todoFunctions";
+import { addTodo, toggleTodo, deleteTodo, getTodos, saveTodos } from "./utils/todoFunctions";
 import { TodoInput } from './components/TodoInput';
-import { TodoItem } from './components/TodoItem';
+import { TodoList } from './components/TodoList';
 
 function App() {
-  const [todos, setTodos] = useState<Todo[]>([]);
+  const [todos, setTodos] = useState<Todo[]>(() => getTodos());
+  
+  useEffect(() => {
+    saveTodos(todos);
+  }, [todos]);
 
   const handleAdd = (title: string): void => {
     setTodos(addTodo(todos, title));
@@ -26,9 +30,7 @@ function App() {
     <main>
       <h1>Todos</h1>
       <TodoInput onAdd={handleAdd} />
-      <ul>
-        {todos.map((todo) => (<TodoItem key={todo.id} todo={todo} onToggle={handleToggle} onDelete={handleDelete} />))}
-      </ul>
+      <TodoList todos={todos} onToggle={handleToggle} onDelete={handleDelete} />
     </main>
   )
 }
