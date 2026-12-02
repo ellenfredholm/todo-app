@@ -13,7 +13,7 @@ input {
     padding: 0.75rem;
     font-family: "Montserrat", sans-serif;
     font-size: 1rem;
-    border: 1px solid ;
+    border: 1px solid black;
     border-radius: 8px;
 }
 
@@ -39,5 +39,54 @@ h1 {
 }
 
 form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+}
 
+form label, form .error {
+    grid-column: 1 / -1;
+}
+
+.error {
+    color: #c62828;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+
+.todo-list {
+    border: 2px solid black;
+    border-radius: 12px;
+    padding: 1rem;
+    background: #FAEACC;
+}
+
+.todo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0px;
+}
+
+.todo button {
+    margin-left: auto;
+    min-height: 20px;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.8rem;
+    background: transparent;
+    border: 2px solid black;
+}
+
+.todo input[type=checkbox] {
+    accent-color: #1b5e36;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.todo.done {
+    opacity: 0.5;
+    color: #1b5e36;
 }

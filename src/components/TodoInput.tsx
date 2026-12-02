@@ -24,9 +24,9 @@ export const TodoInput = ({ onAdd }: TodoInputProps) => {
     return (
         <form onSubmit={handleSubmit}>
             <label htmlFor="new-todo">Lägg till ny todo</label>
-            <input id="new-todo" type="text" value={text} onChange={(e) => setText(e.target.value)}></input>
+            <input id="new-todo" type="text" value={text} onChange={(e) => {setText(e.target.value); setError("")}}></input>
             <button type="submit">Lägg till</button>
-            {error && <p className="error">{error}</p>}
+            {error && <p className="error" role="alert">{error}</p>}
         </form>
     )
 
