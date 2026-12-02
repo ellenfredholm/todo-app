@@ -1,5 +1,5 @@
 
-import type { Todo } from "../types/todo";
+import type { Todo, Filter } from "../types/todo";
 
 export function addTodo(todos: Todo[], title: string): Todo[] {
     const newTodo: Todo = {
@@ -32,4 +32,25 @@ export function getTodos(): Todo[] {
 
 export function saveTodos(todos: Todo[]): void {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+}
+
+export function filterTodos(todos: Todo[], filter: Filter): Todo[] {
+    if (filter === "done") {
+        return todos.filter((todo) => todo.done);
+    }
+
+    if (filter === "notDone") {
+        return todos.filter((todo) => !todo.done);
+    }
+    
+    return todos;
+}
+
+export function searchTodos(todos: Todo[], search: string): Todo[] {
+    const searchText = search.trim().toLowerCase();
+    return todos.filter((todo) => todo.title.toLowerCase().includes(searchText));
+}
+
+export function sortDoneFirst(todos: Todo[]): Todo[] {
+    return [...todos].sort((a, b) => Number(b.done) - Number(a.done));
 }
