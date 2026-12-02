@@ -18,7 +18,7 @@ describe("TodoInput", () => {
         const user = userEvent.setup();
         render(<TodoInput onAdd={vi.fn()} />);
 
-        const input = screen.getByLabelText("Lägg till ny todo");
+        const input = screen.getByLabelText("Lägg till ny todos");
         await user.type(input, "vattna blommor");
         await user.click(screen.getByRole("button", { name: "Lägg till" }));
 
