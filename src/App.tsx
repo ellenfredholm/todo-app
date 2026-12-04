@@ -31,6 +31,7 @@ function App() {
   const filtered = filterTodos(todos, filter);
   const searched = searchTodos(filtered, search);
   const visibleTodos = doneFirst ? sortDoneFirst(searched) : searched;
+  const emptyMessage = todos.length === 0 ? "Inga todos ännu" : "Inga todos matchar filtret";
 
 
 
@@ -39,7 +40,7 @@ function App() {
       <h1>Todos</h1>
       <TodoInput onAdd={handleAdd} />
       <TodoControls filter={filter} onFilterChange={setFilter} search={search} onSearchChange={setSearch} doneFirst={doneFirst} onDoneFirstChange={setDoneFirst} />
-      <TodoList todos={visibleTodos} onToggle={handleToggle} onDelete={handleDelete} />
+      <TodoList todos={visibleTodos} onToggle={handleToggle} onDelete={handleDelete} emptyMessage={emptyMessage} />
     </main>
   )
 }

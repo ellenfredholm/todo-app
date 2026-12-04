@@ -5,11 +5,12 @@ interface TodoListProps {
     todos: Todo[];
     onToggle: (id: number) => void;
     onDelete: (id: number) => void;
+    emptyMessage?: string;
 }
 
-export const TodoList = ({ todos, onToggle, onDelete }: TodoListProps) => {
+export const TodoList = ({ todos, onToggle, onDelete, emptyMessage = "Inga todos ännu" }: TodoListProps) => {
     if (todos.length === 0) {
-        return <p className="empty-message">Inga todos ännu</p>;
+        return <p className="empty-message">{emptyMessage}</p>;
     }
 
     return (
