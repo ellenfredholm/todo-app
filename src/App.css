@@ -171,12 +171,15 @@ form label, form .error {
 }
 
 .todo button {
-    margin-left: auto;
     min-height: 20px;
     padding: 0.3rem 0.5rem;
     font-size: 0.8rem;
     background: transparent;
     border: 2px solid black;
+}
+
+.todo button:first-of-type {
+    margin-left: auto;
 }
 
 .todo input[type=checkbox] {
@@ -189,4 +192,26 @@ form label, form .error {
 .todo.done {
     opacity: 0.5;
     color: #1b5e36;
+}
+
+.edit-btn {
+    font-size: 0.8rem;
+    border-radius: 20px;
+    margin: 0.2rem;
+    background:rgb(81, 74, 62);
+    padding: 0.3rem 0.7rem;
+    color: rgb(255, 255, 255);
+    min-height: 20px;
+}
+
+.todo-editing {
+    background: rgb(255, 255, 255);
+    padding: 1rem;
+    list-style-type: none;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
+}
+
+.todo-editing input {
+    margin-block: 0.8rem 0.8rem;
 }

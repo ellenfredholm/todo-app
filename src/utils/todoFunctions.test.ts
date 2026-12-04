@@ -132,5 +132,3 @@ describe("sortDoneFirst", () => {
         expect(todos[0].id).toBe(1);
     })
 })
-
-

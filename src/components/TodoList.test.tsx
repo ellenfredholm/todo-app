@@ -3,7 +3,7 @@ import { TodoList } from "./TodoList";
 
 describe("TodoList", () => {
     test("shows a message when there are no todos", () => {
-        render(<TodoList todos={[]} onToggle={vi.fn()} onDelete={vi.fn()} />);
+        render(<TodoList todos={[]} onToggle={vi.fn()} onDelete={vi.fn()} onEdit={vi.fn()} />);
         expect(screen.getByText("Inga todos ännu")).toBeInTheDocument();
         expect(screen.queryByRole("list")).not.toBeInTheDocument();
     })
@@ -14,7 +14,7 @@ describe("TodoList", () => {
             { id: 2, title: "Städa", done: true },
         ];
 
-        render(<TodoList todos={todos} onToggle={vi.fn()} onDelete={vi.fn()} />)
+        render(<TodoList todos={todos} onToggle={vi.fn()} onDelete={vi.fn()} onEdit={vi.fn()} />)
 
         expect(screen.getAllByRole("listitem")).toHaveLength(2);
         expect(screen.getByText("Handla")).toBeInTheDocument();
@@ -23,7 +23,7 @@ describe("TodoList", () => {
 
     test("hides the empty message when there are todos", () => {
         const todos = [{ id: 1, title: "Handla", done: false }];
-        render(<TodoList todos={todos} onToggle={vi.fn()} onDelete={vi.fn()} />)
+        render(<TodoList todos={todos} onToggle={vi.fn()} onDelete={vi.fn()} onEdit={vi.fn()} />)
         expect(screen.queryByText("Inga todos ännu")).not.toBeInTheDocument();
 
 

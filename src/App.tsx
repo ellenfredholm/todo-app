@@ -1,7 +1,7 @@
 import type { Todo, Filter } from './types/todo'
 import { useEffect, useState } from 'react'
 import './App.css'
-import { addTodo, toggleTodo, deleteTodo, getTodos, saveTodos, filterTodos, searchTodos, sortDoneFirst } from "./utils/todoFunctions";
+import { addTodo, toggleTodo, deleteTodo, getTodos, saveTodos, filterTodos, searchTodos, sortDoneFirst, updateTodo } from "./utils/todoFunctions";
 import { TodoInput } from './components/TodoInput';
 import { TodoList } from './components/TodoList';
 import { TodoControls } from './components/TodoControls';
@@ -28,6 +28,10 @@ function App() {
     setTodos(deleteTodo(todos, id));
   }
 
+  const handleEdit = (id: number, newTitle: string): void => {
+    setTodos(updateTodo(todos, id, newTitle));
+  }
+
   const filtered = filterTodos(todos, filter);
   const searched = searchTodos(filtered, search);
   const visibleTodos = doneFirst ? sortDoneFirst(searched) : searched;
@@ -40,7 +44,7 @@ function App() {
       <h1>Todos</h1>
       <TodoInput onAdd={handleAdd} />
       <TodoControls filter={filter} onFilterChange={setFilter} search={search} onSearchChange={setSearch} doneFirst={doneFirst} onDoneFirstChange={setDoneFirst} />
-      <TodoList todos={visibleTodos} onToggle={handleToggle} onDelete={handleDelete} emptyMessage={emptyMessage} />
+      <TodoList todos={visibleTodos} onToggle={handleToggle} onDelete={handleDelete} emptyMessage={emptyMessage} onEdit={handleEdit}/>
     </main>
   )
 }

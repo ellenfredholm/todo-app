@@ -54,3 +54,7 @@ export function searchTodos(todos: Todo[], search: string): Todo[] {
 export function sortDoneFirst(todos: Todo[]): Todo[] {
     return [...todos].sort((a, b) => Number(b.done) - Number(a.done));
 }
+
+export function updateTodo(todos: Todo[], id: number, newTitle: string): Todo[] {
+    return todos.map((todo) => todo.id === id ? { ...todo, title: newTitle } : todo);
+}
